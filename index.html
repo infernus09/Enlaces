@@ -151,9 +151,17 @@ body.name-anim-fire h1{animation:nameFire calc(1.6s / var(--name-speed,1)) ease-
 }
 @media (max-width:360px){h1{font-size:calc(var(--name-size,25px) * .9)}.bio{font-size:14px}.link-btn{padding:10px 12px;gap:12px}.icon{width:42px;height:42px}}
 .fx-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none;transform:translate(-50%,-50%) scale(0);animation-name:rippleAnim;animation-timing-function:ease-out;animation-fill-mode:forwards;animation-duration:calc(.7s / var(--spd-ripple,1));z-index:5}@keyframes rippleAnim{to{transform:translate(-50%,-50%) scale(3);opacity:0}}
+
+body.entry-pending-profile .avatar-wrap,
+body.entry-pending-profile #name,
+body.entry-pending-profile #bio,
+body.entry-pending-profile .goal,
+body.entry-pending-profile .tips,
+body.entry-pending-profile .badge{opacity:0}
+body.entry-pending-buttons .link-btn{opacity:0}
 </style>
 </head>
-<body class="grad-radial bs-tarjeta anim-respiracion hover-elevar name-anim-none tap avatar-glow">
+<body class="grad-mesh bs-tarjeta anim-respiracion hover-elevar name-anim-none tap avatar-glow entry-pending entry-pending-profile entry-pending-buttons">
   <div class="bg-base"></div>
   <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
   <div class="fx2-layer" id="fx2Layer" aria-hidden="true"></div>
@@ -172,6 +180,57 @@ body.name-anim-fire h1{animation:nameFire calc(1.6s / var(--name-speed,1)) ease-
   <script>
 (function(){
   var cfg={"stars":true,"bokeh":true,"snow":false,"sparks":true,"aurora":false,"grid":false,"starCount":26,"partCount":14,"speed":1,"sound":false,"soundType":"click"}; var seed=987654321;
+  window.__entryCfg = {"enabled":true,"profile":"zoom-in","buttons":"fade-up","duration":350,"stagger":80,"easing":"bounce"};
+  var ENTRY_FRAMES = {
+    'fade':[{opacity:0},{opacity:1}],
+    'fade-up':[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'}],
+    'fade-down':[{opacity:0,transform:'translateY(-24px)'},{opacity:1,transform:'translateY(0)'}],
+    'zoom-in':[{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'scale(1)'}],
+    'zoom-out':[{opacity:0,transform:'scale(1.15)'},{opacity:1,transform:'scale(1)'}],
+    'slide-left':[{opacity:0,transform:'translateX(-40px)'},{opacity:1,transform:'translateX(0)'}],
+    'slide-right':[{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'translateX(0)'}],
+    'blur-in':[{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0)'}],
+    'bounce-in':[{opacity:0,transform:'scale(.5)',offset:0},{opacity:1,transform:'scale(1.1)',offset:.6},{opacity:1,transform:'scale(1)',offset:1}],
+    'flip-in':[{opacity:0,transform:'rotateY(90deg)'},{opacity:1,transform:'rotateY(0)'}],
+    'pop-in':[{opacity:0,transform:'scale(0)',offset:0},{opacity:1,transform:'scale(1.15)',offset:.7},{opacity:1,transform:'scale(1)',offset:1}]
+  };
+  var ENTRY_EASINGS = {smooth:'cubic-bezier(.22,1,.36,1)',bounce:'cubic-bezier(.34,1.56,.64,1)',ease:'ease','ease-in-out':'ease-in-out',linear:'linear'};
+  var entryAnims = [];
+  function playEntry(){
+    try { entryAnims.forEach(function(a){ try{a.cancel();}catch(e){} }); } catch(e){}
+    entryAnims = [];
+    var ec = window.__entryCfg || {};
+    if(!ec.enabled) return;
+    var pf = ENTRY_FRAMES[ec.profile] || null;
+    var bf = ENTRY_FRAMES[ec.buttons] || null;
+    var dur = ec.duration || 600;
+    var ease = ENTRY_EASINGS[ec.easing] || ENTRY_EASINGS.smooth;
+    var stag = ec.stagger == null ? 80 : ec.stagger;
+    var profileTargets = [
+      document.querySelector('.avatar-wrap'),
+      document.getElementById('name'),
+      document.getElementById('bio'),
+      document.querySelector('.goal'),
+      document.querySelector('.tips')
+    ].filter(Boolean);
+    var offset = 0;
+    if(pf){
+      profileTargets.forEach(function(el,i){
+        try { entryAnims.push(el.animate(pf,{duration:dur,easing:ease,delay:stag*i,fill:'backwards'})); } catch(e){}
+      });
+      var badge = document.getElementById('footerBadge');
+      if(badge){ try { entryAnims.push(badge.animate(pf,{duration:dur,easing:ease,delay:stag*profileTargets.length,fill:'backwards'})); } catch(e){} }
+      offset = profileTargets.length + 1;
+    }
+    if(bf){
+      var btnEls = document.querySelectorAll('.link-btn');
+      btnEls.forEach(function(el,i){
+        try { entryAnims.push(el.animate(bf,{duration:dur,easing:ease,delay:stag*(offset+i),fill:'backwards'})); } catch(e){}
+      });
+    }
+  }
+  window.__entryPlay = playEntry;
+
   function rnd(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }
   var layer=document.getElementById('fxLayer'), fx2Layer=document.getElementById('fx2Layer');
   function spawnGeneric(lyr,cls,count,setup){
@@ -202,9 +261,7 @@ body.name-anim-fire h1{animation:nameFire calc(1.6s / var(--name-speed,1)) ease-
     if(layer){ layer.innerHTML=''; }
     if(fx2Layer){ fx2Layer.innerHTML=''; }
     buildFx();
-    document.body.classList.remove('entry-finished');
-    void document.body.offsetWidth;
-    document.body.classList.add('entry-finished');
+    try { playEntry(); } catch(e){}
   };
   var btns=document.querySelectorAll('.link-btn');
   for(var j=0;j<btns.length;j++){ (function(b){ function pulse(){ b.classList.remove('is-pulsing'); void b.offsetWidth; b.classList.add('is-pulsing'); setTimeout(function(){b.classList.remove('is-pulsing');},420); } b.addEventListener('touchstart',pulse,{passive:true}); })(btns[j]); }
@@ -227,6 +284,9 @@ body.name-anim-fire h1{animation:nameFire calc(1.6s / var(--name-speed,1)) ease-
   var copyEls=document.querySelectorAll('[data-copy]');
   for(var c=0;c<copyEls.length;c++){ (function(el){ el.addEventListener('click',function(e){ e.preventDefault(); var t=el.getAttribute('data-copy')||''; try{if(navigator.clipboard) navigator.clipboard.writeText(t);}catch(err){} el.classList.add('copied'); setTimeout(function(){el.classList.remove('copied');},1200); }); })(copyEls[c]); }
   try{ document.querySelectorAll('.link-btn').forEach(function(btn){btn.addEventListener('pointerdown',function(e){var rect=btn.getBoundingClientRect();var r=document.createElement('span');r.className='fx-ripple';r.style.left=(e.clientX-rect.left)+'px';r.style.top=(e.clientY-rect.top)+'px';var s=Math.max(rect.width,rect.height);r.style.width=s+'px';r.style.height=s+'px';btn.appendChild(r);setTimeout(function(){r.remove();},700);});}); }catch(e){}
+  try { playEntry(); } catch(e){}
+  document.body.classList.remove('entry-pending-profile');
+  document.body.classList.remove('entry-pending-buttons');
   
 })();
 </script>
