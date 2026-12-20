@@ -114,7 +114,7 @@ body.tap .link-btn:active,body.tap .link-btn.is-pulsing{animation:tapPulse .38s 
 
 </style>
 </head>
-<body class="grad-radial bs-tarjeta anim-respiracion hover-elevar tap avatar-glow">
+<body class="grad-mesh bs-tarjeta anim-respiracion hover-elevar tap avatar-glow">
   <div class="bg-base"></div>
   <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
   <div class="fx2-layer" id="fx2Layer" aria-hidden="true"></div>
@@ -134,7 +134,7 @@ body.tap .link-btn:active,body.tap .link-btn.is-pulsing{animation:tapPulse .38s 
   </main>
   <script>
 (function(){
-  var cfg={"stars":true,"bokeh":false,"snow":false,"sparks":false,"aurora":false,"grid":false,"starCount":26,"partCount":14,"speed":1.2,"sound":false,"soundType":"click"}; var seed=987654321;
+  var cfg={"stars":true,"bokeh":true,"snow":false,"sparks":false,"aurora":false,"grid":true,"starCount":26,"partCount":14,"speed":1.2,"sound":false,"soundType":"click"}; var seed=987654321;
   function rnd(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }
   var layer=document.getElementById('fxLayer'), fx2Layer=document.getElementById('fx2Layer');
   function spawnGeneric(lyr,cls,count,setup){
