@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#120306">
 <title>infernus - Enlaces</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
-:root{--bg-top:#ff3b3b;--bg-mid:#4a0d16;--bg-bottom:#120306;--grad-angle:160deg;--text:#ffffff;--muted:#9ea4b8;--accent:#ff4d5e;--accent-light:#ff9da6;--accent-soft:rgba(255,77,94,0.35);--accent-glow:rgba(255,77,94,0.6);--btn-bg:rgba(23,24,32,.92);--btn-bg-hover:rgba(31,33,46,.98);--btn-border:rgba(255,255,255,.16);--breathe:rgba(130,165,255,.62);--glass-bg:rgba(255,255,255,.07);--glass-border:rgba(255,255,255,.18);--badge-bg:rgba(255,255,255,.03);--badge-border:rgba(255,255,255,.16);--badge-text:#b6bbd0;--fx-color:#d17373;--img-opacity:0.55;--img-blur:0px;--img-scale:1.06;--overlay-opacity:0.55;--img-pos:center;--avatar-size:118px;--name-size:38px;--name-weight:800;--name-color:#ffffff;--name-font:'Poppins',system-ui,sans-serif;--name-speed:2;--spd-embers:1;--spd-bubbles:1;--spd-rain:1;--spd-fireflies:1;--spd-ripple:1;--spd-conicBorder:1;--spd-pulseShadow:1;--spd-flashPress:1;--spd-confetti:1;--spd-cursorTrail:1;--spd-vignettePulse:1;--spd-gradientAnim:1}
+:root{--bg-top:#ff3b3b;--bg-mid:#4a0d16;--bg-bottom:#120306;--grad-angle:160deg;--text:#ffffff;--muted:#9ea4b8;--accent:#ff4d5e;--accent-light:#ff9da6;--accent-soft:rgba(255,77,94,0.35);--accent-glow:rgba(255,77,94,0.6);--btn-bg:rgba(23,24,32,.92);--btn-bg-hover:rgba(31,33,46,.98);--btn-border:rgba(255,255,255,.16);--breathe:rgba(130,165,255,.62);--glass-bg:rgba(255,255,255,.07);--glass-border:rgba(255,255,255,.18);--badge-bg:rgba(255,255,255,.03);--badge-border:rgba(255,255,255,.16);--badge-text:#b6bbd0;--fx-color:#d17373;--img-opacity:0.55;--img-blur:0px;--img-scale:1.06;--overlay-opacity:0.55;--img-pos:center;--avatar-size:118px;--name-size:46px;--name-weight:500;--name-color:#ffffff;--name-font:'Luckiest Guy',cursive;--name-speed:2;--spd-embers:1;--spd-bubbles:1;--spd-rain:1;--spd-fireflies:1;--spd-ripple:1;--spd-conicBorder:1;--spd-pulseShadow:1;--spd-flashPress:1;--spd-confetti:1;--spd-cursorTrail:1;--spd-vignettePulse:1;--spd-gradientAnim:1}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 html{width:100%;min-height:100%;background:var(--bg-bottom);overflow-x:hidden}
 body{width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;color:var(--text);position:relative;padding:max(44px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));overflow-x:hidden}
@@ -169,7 +169,7 @@ body.name-anim-fire h1{animation:nameFire calc(1.6s / var(--name-speed,1)) ease-
 .fx-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none;transform:translate(-50%,-50%) scale(0);animation-name:rippleAnim;animation-timing-function:ease-out;animation-fill-mode:forwards;animation-duration:calc(.7s / var(--spd-ripple,1));z-index:5}@keyframes rippleAnim{to{transform:translate(-50%,-50%) scale(3);opacity:0}}
 </style>
 </head>
-<body class="grad-radial bs-pildora anim-respiracion hover-elevar name-anim-glitch tap avatar-glow">
+<body class="grad-radial bs-pildora anim-respiracion hover-elevar name-anim-none tap avatar-glow">
   <div class="bg-base"></div>
   <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
   <div class="fx2-layer" id="fx2Layer" aria-hidden="true"></div>
@@ -189,7 +189,7 @@ body.name-anim-fire h1{animation:nameFire calc(1.6s / var(--name-speed,1)) ease-
   </main>
   <script>
 (function(){
-  var cfg={"stars":true,"bokeh":false,"snow":false,"sparks":false,"aurora":false,"grid":true,"starCount":26,"partCount":14,"speed":1,"sound":false,"soundType":"click"}; var seed=987654321;
+  var cfg={"stars":true,"bokeh":true,"snow":false,"sparks":false,"aurora":false,"grid":false,"starCount":37,"partCount":14,"speed":1.4,"sound":false,"soundType":"click"}; var seed=987654321;
   function rnd(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }
   var layer=document.getElementById('fxLayer'), fx2Layer=document.getElementById('fx2Layer');
   function spawnGeneric(lyr,cls,count,setup){
